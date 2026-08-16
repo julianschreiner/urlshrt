@@ -4,6 +4,7 @@ import com.urlshortener.domain.urlshortener.entity.AssignedHashEntity;
 import com.urlshortener.domain.urlshortener.repository.AssignedHashesRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
 import java.util.NoSuchElementException;
 
 @Service
@@ -25,6 +26,7 @@ public class HashReaderService {
         AssignedHashEntity assigned = this.assignedHashesRepository.findByHash(hash)
                 .orElseThrow(() ->  new NoSuchElementException("Hash not found: " + hash));
 
+        this.hashCacheService.create(assigned.getHash(), assigned.getDestinationUrl(), Duration.ofHours(3));
         return assigned.getDestinationUrl();
     }
 
