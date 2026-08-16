@@ -35,6 +35,7 @@ Swagger UI: `http://urlsh.local/swagger-ui.html`
 
 ## Not yet Finished
 - Rate limiting / real API gateway concerns (nginx currently just proxies)
+- Multiple app services
 - Load testing (Gatling)
 - pool create endpoint authorization
 - Hit-count tracking per short URL
