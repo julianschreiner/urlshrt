@@ -1,13 +1,11 @@
 package com.urlshortener.web;
 
 
-import com.urlshortener.domain.urlshortener.service.HashAssignService;
 import com.urlshortener.domain.urlshortener.service.HashPoolCreateService;
-import com.urlshortener.domain.urlshortener.service.HashReaderService;
-import com.urlshortener.web.response.PoolCreateDto;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -26,15 +24,15 @@ public class AdminController {
     }
 
     @PostMapping("/pool")
-    public ResponseEntity<PoolCreateDto> createPool() {
+    public ResponseEntity<Void> createPool() {
         try {
             this.hashPoolCreateService.createAvailableHashes();
         } catch (Exception e) {
             LOG.error("Failed to create hash pool", e);
-            return ResponseEntity.internalServerError().body(new PoolCreateDto(false));
+            return ResponseEntity.internalServerError().build();
         }
 
-        return ResponseEntity.ok(new PoolCreateDto(true));
+        return ResponseEntity.status(HttpStatus.CREATED).build();
     }
 
 }
