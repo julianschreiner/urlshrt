@@ -1,0 +1,18 @@
+# Maven build output
+backend/target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# OS
+.DS_Store
+
+# Local env overrides
+.env
+.env.local
+*.local.properties
+
+# Logs
+*.log
