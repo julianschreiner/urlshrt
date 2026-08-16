@@ -12,6 +12,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository
 public class AssignedHashesRepositoryImpl implements AssignedHashesRepositoryCustom {
 
+    private static final int MAX_LOCK_ATTEMPTS = 5;
+
     private final AvailableHashesRepository availableHashesRepository;
 
     @PersistenceContext
@@ -24,8 +26,13 @@ public class AssignedHashesRepositoryImpl implements AssignedHashesRepositoryCus
     @Override
     @Transactional
     public AssignedHashEntity claimAndAssign(String destinationUrl) throws NoSuchElementException {
-        String hash = availableHashesRepository.lockNextHash()
-                .orElseThrow(() -> new NoSuchElementException("No available hashes left to assign"));
+        String hash = null;
+        for (int attempt = 0; attempt < MAX_LOCK_ATTEMPTS && hash == null; attempt++) {
+            hash = availableHashesRepository.lockNextHash().orElse(null);
+        }
+        if (hash == null) {
+            throw new NoSuchElementException("No available hashes left to assign");
+        }
         availableHashesRepository.deleteById(hash);
 
         AssignedHashEntity assignedHashEntity =
